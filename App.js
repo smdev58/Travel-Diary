@@ -1,3 +1,7 @@
+import { ActivityIndicator, Text, View, Button } from 'react-native';
+import { AuthProvider, useAuth } from './src/context/AuthContext';
+import LoginScreen from './src/screens/LoginScreen';
+import RegisterScreen from './src/screens/RegisterScreen';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
@@ -20,23 +24,61 @@ function TripsNavigator() {
     );
 }
 
+function MainNavigator() {
+    return (
+        <NavigationContainer>
+            <Tab.Navigator screenOptions={{
+                tabBarActiveTintColor: colors.primary,
+                tabBarInactiveTintColor: colors.muted,
+                tabBarShowIcon: false,
+                tabBarLabelStyle: { fontSize: 14 },
+                headerTintColor: colors.text,
+                sceneStyle: { backgroundColor: colors.background },
+            }}>
+                <Tab.Screen name="My Trips" component={TripsNavigator} options={{ headerShown: false }} />
+                <Tab.Screen name="Profile" component={ProfileScreen} />
+            </Tab.Navigator>
+        </NavigationContainer>
+    );
+}
+
+function RootNavigator() {
+    const { user, loading, error, restoreSession } = useAuth();
+
+    if (loading) {
+        return (
+            <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+                <ActivityIndicator size="large" color={colors.primary} />
+            </View>
+        );
+    }
+    if (error) {
+        return (
+            <View style={{ flex: 1, justifyContent: 'center', padding: 24 }}>
+                <Text accessibilityRole="alert">{error}</Text>
+                <Button title="Try again" onPress={restoreSession} />
+            </View>
+        );
+    }
+    if (user) return <MainNavigator />;
+
+    return (
+        <NavigationContainer>
+            <Stack.Navigator screenOptions={{ headerShown: false }}>
+                <Stack.Screen name="Login" component={LoginScreen} />
+                <Stack.Screen name="Register" component={RegisterScreen} />
+            </Stack.Navigator>
+        </NavigationContainer>
+    );
+}
+
 export default function App() {
     return (
         <SafeAreaProvider>
-            <NavigationContainer>
+            <AuthProvider>
                 <StatusBar style="dark" />
-                <Tab.Navigator screenOptions={{
-                    tabBarActiveTintColor: colors.primary,
-                    tabBarInactiveTintColor: colors.muted,
-                    tabBarShowIcon: false,
-                    tabBarLabelStyle: { fontSize: 14 },
-                    headerTintColor: colors.text,
-                    sceneStyle: { backgroundColor: colors.background },
-                }}>
-                    <Tab.Screen name="My Trips" component={TripsNavigator} options={{ headerShown: false }} />
-                    <Tab.Screen name="Profile" component={ProfileScreen} />
-                </Tab.Navigator>
-            </NavigationContainer>
+                <RootNavigator />
+            </AuthProvider>
         </SafeAreaProvider>
     );
 }
