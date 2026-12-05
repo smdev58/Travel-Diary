@@ -1,0 +1,62 @@
+import { useCallback, useState } from 'react';
+import { ActivityIndicator, Button, Image, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useFocusEffect } from '@react-navigation/native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { useAuth } from '../context/AuthContext';
+import { getTrip } from '../api/trips';
+import { colors } from '../theme';
+
+export default function TripDetailsScreen({ route, navigation }) {
+    const { tripId } = route.params;
+    const { user } = useAuth();
+    const [trip, setTrip] = useState(null);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState('');
+    const [reload, setReload] = useState(0);
+
+    useFocusEffect(useCallback(() => {
+        const controller = new AbortController();
+        setLoading(true);
+        setError('');
+        setTrip(null);
+        getTrip(tripId, user.id, controller.signal)
+            .then(data => {
+                if (!controller.signal.aborted) setTrip(data);
+            })
+            .catch(() => {
+                if (!controller.signal.aborted) setError('Could not load this trip. Please try again.');
+            })
+            .finally(() => {
+                if (!controller.signal.aborted) setLoading(false);
+            });
+        return () => controller.abort();
+    }, [tripId, user.id, reload]));
+
+    return (
+        <SafeAreaView style={styles.container} edges={['left', 'right']}>
+            <ScrollView contentContainerStyle={styles.content}>
+                {loading ? <ActivityIndicator size="large" color={colors.primary} /> :
+                    error ? <View><Text style={styles.error} accessibilityRole="alert">{error}</Text><Button title="Try again" onPress={() => setReload(value => value + 1)} /></View> :
+                    trip ? <>
+                        {trip.photo_url ? <Image source={{ uri: trip.photo_url }} style={styles.image} accessibilityLabel={trip.place_name} /> : null}
+                        <Text style={styles.title}>{trip.place_name}</Text>
+                        <Text style={styles.text}>{trip.country}</Text>
+                        <Text style={styles.text}>Visited on {trip.visit_date}</Text>
+                        <Text style={styles.description}>{trip.description}</Text>
+                        <Text style={styles.text}>{trip.would_visit_again ? 'Would visit again' : 'Would not visit again'}</Text>
+                    </> : <View><Text style={styles.text}>This trip is unavailable.</Text><Button title="Back to My Trips" onPress={() => navigation.navigate('Trips')} /></View>
+                }
+            </ScrollView>
+        </SafeAreaView>
+    );
+}
+
+const styles = StyleSheet.create({
+    container: { flex: 1, backgroundColor: colors.background },
+    content: { padding: 24 },
+    image: { height: 240, width: '100%', borderRadius: 8, marginBottom: 20 },
+    title: { fontSize: 28, fontWeight: '700', color: colors.primary, marginBottom: 12 },
+    text: { fontSize: 16, lineHeight: 24, color: colors.muted, marginBottom: 8 },
+    description: { fontSize: 17, lineHeight: 26, color: colors.text, marginVertical: 20 },
+    error: { color: '#A32222', fontSize: 16, marginBottom: 12 },
+});
