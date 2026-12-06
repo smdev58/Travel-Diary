@@ -49,6 +49,7 @@ export default function TripsScreen({ navigation }) {
                 ListHeaderComponent={
                     <View style={styles.header}>
                         <Text style={styles.title}>My Trips</Text>
+                        <Button title="Add trip" color={colors.primary} onPress={() => navigation.navigate('AddTrip')} />
                         <Button title="About the app" color={colors.primary} onPress={() => navigation.navigate('About')} />
                         {error ? <View><Text style={styles.error} accessibilityRole="alert">{error}</Text><Button title="Try again" onPress={refreshTrips} /></View> : null}
                     </View>

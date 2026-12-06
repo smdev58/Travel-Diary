@@ -7,6 +7,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
+import TripFormScreen from './src/screens/TripFormScreen';
 import TripDetailsScreen from './src/screens/TripDetailsScreen';
 import TripsScreen from './src/screens/TripsScreen';
 import AboutScreen from './src/screens/AboutScreen';
@@ -20,6 +21,8 @@ function TripsNavigator() {
     return (
         <Stack.Navigator screenOptions={{ headerTintColor: colors.text }}>
             <Stack.Screen name="Trips" component={TripsScreen} options={{ title: 'My Trips' }} />
+            <Stack.Screen name="AddTrip" component={TripFormScreen} options={{ title: 'Add Trip' }} />
+            <Stack.Screen name="EditTrip" component={TripFormScreen} options={{ title: 'Edit Trip' }} />
             <Stack.Screen name="TripDetails" component={TripDetailsScreen} options={{ title: 'Trip Details' }} />
             <Stack.Screen name="About" component={AboutScreen} options={{ title: 'About Travel Diary' }} />
         </Stack.Navigator>

@@ -1,9 +1,9 @@
 import { useCallback, useState } from 'react';
-import { ActivityIndicator, Button, Image, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, Button, Image, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useAuth } from '../context/AuthContext';
-import { getTrip } from '../api/trips';
+import { deleteTrip, getTrip } from '../api/trips';
 import { colors } from '../theme';
 
 export default function TripDetailsScreen({ route, navigation }) {
@@ -12,6 +12,8 @@ export default function TripDetailsScreen({ route, navigation }) {
     const [trip, setTrip] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
+    const [deleting, setDeleting] = useState(false);
+    const [deleteError, setDeleteError] = useState('');
     const [reload, setReload] = useState(0);
 
     useFocusEffect(useCallback(() => {
@@ -32,6 +34,26 @@ export default function TripDetailsScreen({ route, navigation }) {
         return () => controller.abort();
     }, [tripId, user.id, reload]));
 
+    function confirmDelete() {
+        Alert.alert('Delete trip?', 'This will permanently delete this visit.', [
+            { text: 'Cancel', style: 'cancel' },
+            { text: 'Delete', style: 'destructive', onPress: removeTrip },
+        ]);
+    }
+
+    async function removeTrip() {
+        setDeleting(true);
+        setDeleteError('');
+        try {
+            const warning = await deleteTrip(tripId, user.id);
+            if (warning) Alert.alert('Photo cleanup', warning);
+            navigation.popTo('Trips');
+        } catch {
+            setDeleteError('Could not delete this trip. Please try again.');
+            setDeleting(false);
+        }
+    }
+
     return (
         <SafeAreaView style={styles.container} edges={['left', 'right']}>
             <ScrollView contentContainerStyle={styles.content}>
@@ -44,6 +66,9 @@ export default function TripDetailsScreen({ route, navigation }) {
                         <Text style={styles.text}>Visited on {trip.visit_date}</Text>
                         <Text style={styles.description}>{trip.description}</Text>
                         <Text style={styles.text}>{trip.would_visit_again ? 'Would visit again' : 'Would not visit again'}</Text>
+                        <Button title="Edit trip" onPress={() => navigation.navigate('EditTrip', { tripId })} disabled={deleting} color={colors.primary} />
+                        <Button title={deleting ? 'Deleting...' : 'Delete trip'} onPress={confirmDelete} disabled={deleting} color="#A32222" />
+                        {deleteError ? <Text style={styles.error} accessibilityRole="alert">{deleteError}</Text> : null}
                     </> : <View><Text style={styles.text}>This trip is unavailable.</Text><Button title="Back to My Trips" onPress={() => navigation.navigate('Trips')} /></View>
                 }
             </ScrollView>
