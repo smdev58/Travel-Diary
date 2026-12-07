@@ -72,7 +72,7 @@ Logged-in users can open My Trips, Profile, About, Add Trip, Trip Details and Ed
 1. When the app starts, it checks for a saved Supabase session and shows a loading indicator.
 2. A user with a session sees the main tabs. A user who needs to sign in sees Login and Register.
 3. Login sends the email and password to Supabase. Successful login opens My Trips.
-4. Registration creates an account. When email confirmation is required, the app asks the user to confirm their email and then log in.
+4. Registration creates an account and opens My Trips. Email confirmation is disabled for this course project.
 5. Log out is available in Profile. It signs out the current device and returns the user to Login.
 
 #### Session Persistence
@@ -171,7 +171,7 @@ Choose photo is available in Add Trip and Edit Trip. The app requests photo acce
 
 ### 10. Typical User Flow
 
-1. Register, confirm the email and log in, or use the test account.
+1. Register to enter the app, or log in with the test account.
 2. Open My Trips and tap Add trip.
 3. Enter a place name, country and description.
 4. Choose the visit date, set Would visit again and optionally choose a photo.
