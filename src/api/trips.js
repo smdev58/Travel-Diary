@@ -65,8 +65,12 @@ export async function deleteTrip(id, userId) {
         .delete().eq('id', id).eq('owner_id', userId).select().single();
     if (error) throw error;
     if (data.photo_path) {
-        const { error: photoError } = await supabase.storage.from('trip-photos').remove([data.photo_path]);
-        if (photoError) return 'The trip was deleted, but its photo could not be removed from storage.';
+        try {
+            const { error: photoError } = await supabase.storage.from('trip-photos').remove([data.photo_path]);
+            if (photoError) throw photoError;
+        } catch {
+            return 'The trip was deleted, but its photo could not be removed from storage.';
+        }
     }
     return '';
 }

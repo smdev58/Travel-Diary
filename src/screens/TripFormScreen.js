@@ -1,5 +1,6 @@
+import AppButton from '../components/AppButton';
 import { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Button, Image, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, Image, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import * as ImagePicker from 'expo-image-picker';
@@ -134,7 +135,7 @@ export default function TripFormScreen({ route, navigation }) {
         return (
             <View style={styles.center}>
                 <Text style={styles.error} accessibilityRole="alert">{loadError}</Text>
-                <Button title="Try again" onPress={() => setReload(value => value + 1)} />
+                <AppButton title="Try again" onPress={() => setReload(value => value + 1)} />
             </View>
         );
     }
@@ -152,23 +153,23 @@ export default function TripFormScreen({ route, navigation }) {
                     <Text style={styles.label}>Description</Text>
                     <TextInput style={[styles.input, styles.description]} value={description} onChangeText={setDescription} accessibilityLabel="Description" editable={!busy} multiline maxLength={1000} />
                     <Text style={styles.label}>Visit date: {formatDate(date)}</Text>
-                    <Button title="Choose date" onPress={() => setShowDate(true)} disabled={busy} color={colors.primary} />
+                    <AppButton title="Choose date" onPress={() => setShowDate(true)} disabled={busy} color={colors.primary} />
                     {showDate && <>
                         <DateTimePicker value={date} mode="date" maximumDate={new Date()} onChange={(event, selected) => {
                             if (Platform.OS === 'android') setShowDate(false);
                             if (selected) setDate(selected);
                         }} />
-                        {Platform.OS === 'ios' && <Button title="Done" onPress={() => setShowDate(false)} />}
+                        {Platform.OS === 'ios' && <AppButton title="Done" onPress={() => setShowDate(false)} />}
                     </>}
                     <View style={styles.row}>
                         <Text style={styles.label}>Would visit again</Text>
-                        <Switch value={visitAgain} onValueChange={setVisitAgain} disabled={busy} accessibilityLabel="Would visit again" />
+                        <Switch value={visitAgain} onValueChange={setVisitAgain} disabled={busy} accessibilityLabel="Would visit again" trackColor={{ false: colors.border, true: colors.primary }} />
                     </View>
                     {preview ? <Image source={{ uri: preview }} style={styles.photo} accessibilityLabel="Trip photo" /> : null}
-                    <Button title={picking ? 'Opening photos...' : 'Choose photo'} onPress={choosePhoto} disabled={busy || picking} color={colors.primary} />
+                    <AppButton title={picking ? 'Opening photos...' : 'Choose photo'} onPress={choosePhoto} disabled={busy || picking} color={colors.primary} />
                     {error ? <Text style={styles.error} accessibilityRole="alert">{error}</Text> : null}
                     <View style={styles.save}>
-                        <Button title={busy ? 'Saving trip...' : 'Save trip'} onPress={saveTrip} disabled={busy || picking} color={colors.primary} />
+                        <AppButton title={busy ? 'Saving trip...' : 'Save trip'} onPress={saveTrip} disabled={busy || picking} color={colors.primary} />
                     </View>
                 </ScrollView>
             </KeyboardAvoidingView>
@@ -180,11 +181,11 @@ const styles = StyleSheet.create({
     container: { flex: 1, backgroundColor: colors.background },
     content: { padding: 24, paddingBottom: 40 },
     center: { flex: 1, justifyContent: 'center', padding: 24, backgroundColor: colors.background },
-    label: { fontSize: 16, color: colors.text, marginBottom: 8 },
-    input: { borderWidth: 1, borderColor: colors.muted, borderRadius: 8, padding: 14, fontSize: 16, color: colors.text, backgroundColor: colors.white, marginBottom: 20 },
+    label: { fontSize: 14, fontWeight: '600', color: colors.text, marginBottom: 8 },
+    input: { borderWidth: 1, borderColor: colors.border, borderRadius: 16, padding: 16, fontSize: 16, color: colors.text, backgroundColor: colors.white, marginBottom: 20 },
     description: { minHeight: 120, textAlignVertical: 'top' },
-    row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginVertical: 24 },
-    photo: { width: '100%', height: 220, borderRadius: 8, marginBottom: 16 },
+    row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginVertical: 24, backgroundColor: colors.softGreen, padding: 16, borderRadius: 16 },
+    photo: { width: '100%', height: 220, borderRadius: 20, marginBottom: 16 },
     error: { color: '#A32222', fontSize: 16, marginVertical: 16 },
     save: { marginTop: 24 },
 });

@@ -1,5 +1,6 @@
+import AppButton from '../components/AppButton';
 import { useCallback, useState } from 'react';
-import { ActivityIndicator, Button, FlatList, Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, FlatList, Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useAuth } from '../context/AuthContext';
@@ -48,10 +49,10 @@ export default function TripsScreen({ navigation }) {
                 onRefresh={refreshTrips}
                 ListHeaderComponent={
                     <View style={styles.header}>
-                        <Text style={styles.title}>My Trips</Text>
-                        <Button title="Add trip" color={colors.primary} onPress={() => navigation.navigate('AddTrip')} />
-                        <Button title="About the app" color={colors.primary} onPress={() => navigation.navigate('About')} />
-                        {error ? <View><Text style={styles.error} accessibilityRole="alert">{error}</Text><Button title="Try again" onPress={refreshTrips} /></View> : null}
+                        <Text style={styles.title}>Your travel diary</Text>
+                        <View style={styles.action}><AppButton title="Add trip" color={colors.primary} onPress={() => navigation.navigate('AddTrip')} /></View>
+                        <AppButton title="About the app" color={colors.primary} onPress={() => navigation.navigate('About')} />
+                        {error ? <View><Text style={styles.error} accessibilityRole="alert">{error}</Text><AppButton title="Try again" onPress={refreshTrips} /></View> : null}
                     </View>
                 }
                 ListEmptyComponent={
@@ -62,8 +63,10 @@ export default function TripsScreen({ navigation }) {
                     <TouchableOpacity style={styles.card} onPress={() => navigation.navigate('TripDetails', { tripId: item.id })} accessibilityRole="button">
                         {item.photo_url ? <Image source={{ uri: item.photo_url }} style={styles.image} accessibilityLabel={item.place_name} /> : null}
                         <Text style={styles.name}>{item.place_name}</Text>
-                        <Text style={styles.text}>{item.country}</Text>
-                        <Text style={styles.text}>{item.visit_date}</Text>
+                        <View style={styles.metadata}>
+                            <Text style={styles.text}>{item.country}</Text>
+                            <Text style={styles.date}>{item.visit_date}</Text>
+                        </View>
                     </TouchableOpacity>
                 )}
             />
@@ -73,12 +76,15 @@ export default function TripsScreen({ navigation }) {
 
 const styles = StyleSheet.create({
     container: { flex: 1, backgroundColor: colors.background },
-    content: { flexGrow: 1, padding: 24 },
+    content: { flexGrow: 1, padding: 20, paddingBottom: 32 },
     header: { marginBottom: 24 },
-    title: { fontSize: 28, fontWeight: '700', color: colors.primary, marginBottom: 16 },
-    card: { backgroundColor: colors.white, padding: 16, borderRadius: 8, marginBottom: 16 },
-    image: { height: 180, width: '100%', borderRadius: 8, marginBottom: 12 },
-    name: { fontSize: 20, fontWeight: '600', color: colors.text, marginBottom: 8 },
+    action: { marginBottom: 12 },
+    title: { fontSize: 30, fontWeight: '700', color: colors.text, marginBottom: 20, letterSpacing: -0.5 },
+    card: { backgroundColor: colors.white, padding: 12, borderRadius: 24, marginBottom: 20, borderWidth: 1, borderColor: colors.border },
+    image: { height: 200, width: '100%', borderRadius: 16, marginBottom: 16 },
+    name: { fontSize: 22, fontWeight: '700', color: colors.text, marginBottom: 8, marginHorizontal: 6 },
+    metadata: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: 8, paddingHorizontal: 6, paddingBottom: 8 },
+    date: { fontSize: 14, lineHeight: 24, color: colors.muted },
     text: { fontSize: 16, lineHeight: 24, color: colors.muted },
     error: { color: '#A32222', fontSize: 16, marginTop: 16, marginBottom: 8 },
 });

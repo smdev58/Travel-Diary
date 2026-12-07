@@ -18,14 +18,14 @@ const styles = StyleSheet.create({
         backgroundColor: colors.background,
     },
     title: {
-        fontSize: 24,
-        fontWeight: '600',
+        fontSize: 30,
+        fontWeight: '700',
         color: colors.text,
         marginBottom: 16,
     },
     text: {
         fontSize: 16,
-        lineHeight: 24,
+        lineHeight: 28,
         color: colors.muted,
     },
 });

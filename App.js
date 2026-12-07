@@ -1,4 +1,5 @@
-import { ActivityIndicator, Text, View, Button } from 'react-native';
+import AppButton from './src/components/AppButton';
+import { ActivityIndicator, Text, View } from 'react-native';
 import { AuthProvider, useAuth } from './src/context/AuthContext';
 import LoginScreen from './src/screens/LoginScreen';
 import RegisterScreen from './src/screens/RegisterScreen';
@@ -19,7 +20,7 @@ const Tab = createBottomTabNavigator();
 
 function TripsNavigator() {
     return (
-        <Stack.Navigator screenOptions={{ headerTintColor: colors.text }}>
+        <Stack.Navigator screenOptions={{ headerTintColor: colors.text, headerShadowVisible: false, headerStyle: { backgroundColor: colors.background }, headerTitleStyle: { fontWeight: '600' } }}>
             <Stack.Screen name="Trips" component={TripsScreen} options={{ title: 'My Trips' }} />
             <Stack.Screen name="AddTrip" component={TripFormScreen} options={{ title: 'Add Trip' }} />
             <Stack.Screen name="EditTrip" component={TripFormScreen} options={{ title: 'Edit Trip' }} />
@@ -35,8 +36,12 @@ function MainNavigator() {
             <Tab.Navigator screenOptions={{
                 tabBarActiveTintColor: colors.primary,
                 tabBarInactiveTintColor: colors.muted,
-                tabBarShowIcon: false,
-                tabBarLabelStyle: { fontSize: 14 },
+                tabBarIcon: () => null,
+                tabBarIconStyle: { display: 'none' },
+                tabBarLabelStyle: { fontSize: 14, fontWeight: '600' },
+                tabBarStyle: { backgroundColor: colors.white, borderTopColor: colors.border },
+                headerShadowVisible: false,
+                headerStyle: { backgroundColor: colors.background },
                 headerTintColor: colors.text,
                 sceneStyle: { backgroundColor: colors.background },
             }}>
@@ -61,7 +66,7 @@ function RootNavigator() {
         return (
             <View style={{ flex: 1, justifyContent: 'center', padding: 24 }}>
                 <Text accessibilityRole="alert">{error}</Text>
-                <Button title="Try again" onPress={restoreSession} />
+                <AppButton title="Try again" onPress={restoreSession} />
             </View>
         );
     }

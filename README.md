@@ -2,6 +2,10 @@
 
 Travel Diary is my React Native course project. Users can save places they have visited, add photos and keep their travel memories.
 
+## Links
+
+- [EAS build](https://expo.dev/accounts/ssa1212/projects/travel-diary/builds/f26544ff-d421-44c1-8020-1ce79d55acf8)
+
 ## Installation
 
 Install Node.js LTS and Expo Go on your phone.
@@ -36,6 +40,10 @@ For a new Supabase backend, enable email/password authentication and run `supaba
 - Password: `TravelTest!68pQ4`
 
 The test account is already confirmed and contains sample visits. Use it with the existing Travel Diary backend.
+
+## AI Assistance
+
+AI tools were used to help improve the visual design, including the colors, cards, buttons and forms.
 
 ## Functional Guide
 
@@ -88,7 +96,7 @@ There are two bottom tabs.
 
 My Trips contains a Native Stack Navigator with Trips, About, Add Trip, Trip Details and Edit Trip. Login and Register use a separate Native Stack Navigator.
 
-### 5. List → Details Flow
+### 5. List â†’ Details Flow
 
 #### List / Overview Screen
 
