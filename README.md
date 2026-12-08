@@ -4,7 +4,9 @@ Travel Diary is my React Native course project. Users can save places they have 
 
 ## Links
 
-- [EAS build](https://expo.dev/accounts/ssa1212/projects/travel-diary/builds/f26544ff-d421-44c1-8020-1ce79d55acf8)
+- [Download APK](https://github.com/smdev58/Travel-Diary/releases/download/v1.0.0/travel-diary.v1.0.0.apk)
+- [Release v1.0.0](https://github.com/smdev58/Travel-Diary/releases/tag/v1.0.0)
+- [EAS build](https://expo.dev/accounts/ssa1212/projects/travel-diary/builds/59175924-b159-4022-986a-6c670234809e)
 
 ## Installation
 
@@ -32,7 +34,7 @@ npx expo start --lan
 
 5. Connect your phone and computer to the same Wi-Fi network and open the project in Expo Go. On a physical iPhone, sign in to Expo Go and Expo CLI with the same Expo account using `npx expo login`.
 
-For a new Supabase backend, enable email/password authentication and run `supabase/trips.sql`, followed by `supabase/trip-management.sql`, in the SQL Editor. These scripts create the trips table, private photo bucket and access policies.
+For a new Supabase backend, enable email/password authentication, disable Confirm email for direct login after registration, and run `supabase/trips.sql`, followed by `supabase/trip-management.sql`, in the SQL Editor. These scripts create the trips table, private photo bucket and access policies.
 
 ## Test Account
 
